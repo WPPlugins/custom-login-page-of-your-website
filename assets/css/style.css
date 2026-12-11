@@ -1,32 +1,109 @@
+/**
+ * Custom Login Page of Your Website – wp-login.php styles.
+ * Loaded only on the login screen.
+ */
+
 body.login {
-    display: block;
-    min-height: 100vh;
-    background-color: #f1f1f1; 
+	min-height: 100vh;
 }
 
-body.login h1 a {
-    background-image: none; 
-    background-size: contain;
-    width: 100px;
-    height: 100px;
-    margin-bottom: 20px;
+/* Custom logo (the image URL is added inline only when a logo is set). */
+body.login.webclp-has-logo h1 a {
+	width: 100px;
+	height: 100px;
+	margin-bottom: 20px;
+	background-size: contain;
+	background-position: center;
+	background-repeat: no-repeat;
 }
 
 .login form {
-    background-color: #ffffff;
-    padding: 26px 24px;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+	padding: 26px 24px;
+	background-color: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 8px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
+/* #0073aa on white text: 5.1:1. Hover #005a87: 7.3:1. */
 .login .button-primary {
-    background-color: #0073aa;
-    border-color: #0073aa;
-    color: #ffffff;
-    border-radius: 4px;
-}
-.hidden {
-    display: none;
+	background-color: #0073aa;
+	border-color: #0073aa;
+	color: #fff;
+	border-radius: 4px;
 }
 
+.login .button-primary:hover,
+.login .button-primary:active {
+	background-color: #005a87;
+	border-color: #005a87;
+	color: #fff;
+}
+
+/* Visible keyboard focus on every interactive element (2px ring + offset). */
+.login a:focus-visible,
+.login .button:focus-visible,
+.login input:focus-visible,
+.login select:focus-visible {
+	outline: 2px solid #1d2327;
+	outline-offset: 2px;
+	box-shadow: 0 0 0 4px #fff;
+}
+
+/*
+ * With a custom background the links under the form ("Lost your password?",
+ * "Go to site", language switcher) sit on an unknown color, so give them a
+ * solid panel to keep text contrast at or above 4.5:1 (#50575e on white: 7.3:1).
+ */
+body.login.webclp-has-background #nav,
+body.login.webclp-has-background #backtoblog,
+body.login.webclp-has-background .privacy-policy-page-link,
+body.login.webclp-has-background .language-switcher {
+	box-sizing: border-box;
+	margin-left: auto;
+	margin-right: auto;
+	padding: 8px 24px;
+	background-color: #fff;
+	border-radius: 8px;
+}
+
+body.login.webclp-has-background #nav {
+	margin-top: 16px;
+	border-radius: 8px 8px 0 0;
+}
+
+body.login.webclp-has-background #backtoblog {
+	margin-top: 0;
+	border-radius: 0 0 8px 8px;
+}
+
+body.login.webclp-has-background .privacy-policy-page-link {
+	width: fit-content;
+	max-width: 100%;
+	margin-top: 16px;
+}
+
+body.login.webclp-has-background .language-switcher {
+	width: fit-content;
+	max-width: calc(100% - 32px);
+}
+
+body.login.webclp-has-background .language-switcher #language-switcher {
+	padding: 0;
+	margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	body.login * {
+		transition: none !important;
+	}
+}
+
+@media (forced-colors: active) {
+	.login a:focus-visible,
+	.login .button:focus-visible,
+	.login input:focus-visible,
+	.login select:focus-visible {
+		outline-color: Highlight;
+	}
+}
